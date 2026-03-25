@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "third-party-saas-risk-assessment-walkthrough",
+  "prompt": "Walk me through a third-party risk assessment for a new SaaS vendor we're onboarding. They'll be handling our customer PII and financial data. I've never done a formal risk assessment before, so please guide me through the C|P-RMM steps and ask me the relevant questions. Start from the beginning.",
+  "assertions": [
+    {"text": "Identifies this as a Third-Party Risk Assessment scenario (explicitly named)"},
+    {"text": "Asks about or addresses data types (PII and/or financial data sensitivity)"},
+    {"text": "Asks about or addresses vendor security certifications or maturity level"},
+    {"text": "References C|P-RMM workflow steps, phases, or the 17-step process"},
+    {"text": "Offers or demonstrates calculating inherent and residual risk scores"},
+    {"text": "Mentions POA&M, risk register, or risk treatment options as outputs"}
+  ]
+}

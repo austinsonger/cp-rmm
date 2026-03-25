@@ -1,0 +1,15 @@
+{
+  "eval_id": 0,
+  "eval_name": "cvss-rce-inherent-residual-calc",
+  "prompt": "We just discovered a critical CVE (CVSS 9.8) in our internet-facing authentication service that handles SSO for 40,000 employees. The vulnerability allows unauthenticated remote code execution. We're currently at CMM level 2 for our vulnerability management controls, and our security team says patching will take 2 weeks due to change control. There are no compensating controls like WAF or network segmentation in front of this service. Can you calculate the inherent and residual risk scores using the C|P-RMM model, and tell me what risk level we're dealing with?",
+  "assertions": [
+    {"text": "Shows inherent risk formula as OL × IE with actual numbers substituted"},
+    {"text": "Shows residual risk formula as OL × IE × CW × ML × MF with actual numbers substituted"},
+    {"text": "Correctly uses ML multiplier of 0.9 for CMM level 2"},
+    {"text": "Correctly uses MF of 1.0 given no compensating controls"},
+    {"text": "Maps inherent risk to a named risk level (Low/Moderate/High/Severe/Extreme)"},
+    {"text": "Maps residual risk to a named risk level using the residual score bands"},
+    {"text": "Assigns IE of 5 or 6 given the critical business impact of SSO compromise for 40k employees"},
+    {"text": "Recommends a risk treatment option or priority"}
+  ]
+}

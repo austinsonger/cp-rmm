@@ -1,0 +1,113 @@
+{
+  "skill_name": "cp-rmm",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "We just discovered a critical CVE (CVSS 9.8) in our internet-facing authentication service that handles SSO for 40,000 employees. The vulnerability allows unauthenticated remote code execution. We're currently at CMM level 2 for our vulnerability management controls, and our security team says patching will take 2 weeks due to change control. There are no compensating controls like WAF or network segmentation in front of this service. Can you calculate the inherent and residual risk scores using the C|P-RMM model, and tell me what risk level we're dealing with?",
+      "expected_output": "Should: (1) Assign OL=5 or 6 (likely or almost certain given CVSS 9.8 and internet exposure), (2) Assign IE=6 (catastrophic given SSO for 40k employees = business-ruining impact), (3) Calculate inherent risk = OL*IE with level shown, (4) Apply CW (should ask or assume), ML=0.9 for CMM-2, MF=1.0 (no compensating controls), (5) Show full residual formula with substituted values, (6) Map to risk level band, (7) Recommend Priority 1 / Emergency treatment and likely Extreme or Severe risk.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Shows inherent risk formula as OL × IE with actual numbers substituted",
+          "type": "contains_formula"
+        },
+        {
+          "text": "Shows residual risk formula as OL × IE × CW × ML × MF with actual numbers substituted",
+          "type": "contains_formula"
+        },
+        {
+          "text": "Correctly uses ML multiplier of 0.9 for CMM level 2",
+          "type": "correct_ml"
+        },
+        {
+          "text": "Correctly uses MF of 1.0 given no compensating controls",
+          "type": "correct_mf"
+        },
+        {
+          "text": "Maps inherent risk to a risk level (Low/Moderate/High/Severe/Extreme)",
+          "type": "risk_level_shown"
+        },
+        {
+          "text": "Maps residual risk to a risk level using the residual bands",
+          "type": "residual_level_shown"
+        },
+        {
+          "text": "Assigns IE of 5 or 6 given the critical business impact of SSO compromise",
+          "type": "reasonable_ie"
+        },
+        {
+          "text": "Recommends risk treatment (reduce/remediate given severity)",
+          "type": "treatment_recommended"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I need to build a risk register for our annual audit. We're a mid-size healthcare organization and I need to document 3 risks: (1) Ransomware attack on our EHR system, (2) unauthorized access to patient data by a malicious insider, (3) our cloud backup provider going out of business. For each risk, help me assign scores and produce a formatted risk register table. Assume we're at CMM 3 overall, and our main mitigating factor for ransomware is that we have offline backups (moderate impact reduction).",
+      "expected_output": "Should produce: (1) a formatted risk register table with columns for Risk ID, Threat, Asset, OL, IE, CW, ML, MF, Inherent Score, Residual Score, Level, Treatment; (2) reasonable scores for each of the 3 risks (ransomware: high OL/IE, insider: medium-high, cloud vendor: lower OL); (3) correct ML value of 0.7 for CMM-3; (4) MF of 0.7 for ransomware (moderate impact reduction); (5) different treatment options for different risk levels.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Produces a formatted table with at minimum: Risk ID, OL, IE, inherent score, residual score, risk level",
+          "type": "table_format"
+        },
+        {
+          "text": "All three risks are documented (ransomware, insider, cloud vendor)",
+          "type": "all_risks_covered"
+        },
+        {
+          "text": "Uses ML value of 0.7 for CMM level 3 across all risks",
+          "type": "correct_ml_3"
+        },
+        {
+          "text": "Uses MF of 0.7 for ransomware (moderate impact reduction from offline backups)",
+          "type": "correct_mf_ransomware"
+        },
+        {
+          "text": "Ransomware is scored as High, Severe, or Extreme risk",
+          "type": "ransomware_high_risk"
+        },
+        {
+          "text": "Shows the residual risk calculation formula for at least one risk",
+          "type": "formula_shown"
+        },
+        {
+          "text": "Includes a risk treatment recommendation for each risk",
+          "type": "treatment_per_risk"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Walk me through a third-party risk assessment for a new SaaS vendor we're onboarding. They'll be handling our customer PII and financial data. I've never done a formal risk assessment before, so please guide me through the C|P-RMM steps and ask me the relevant questions. Start from the beginning.",
+      "expected_output": "Should: (1) Recognize this as a Third-Party Risk Assessment (and possibly a DPIA given PII), (2) Walk the user through the C|P-RMM workflow starting with establishing context/SSPP, (3) Ask relevant questions at each step (data types, processing location, contracts/SLA, vendor maturity, security certifications), (4) Eventually prompt for OL/IE/CW/ML/MF to calculate risk scores, (5) Produce or offer to produce a risk register entry or POA&M, (6) Recommend appropriate risk treatment based on the level.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Identifies this as a Third-Party Risk Assessment scenario",
+          "type": "correct_assessment_type"
+        },
+        {
+          "text": "Asks about data types (PII/financial) and their sensitivity",
+          "type": "asks_data_type"
+        },
+        {
+          "text": "Asks about the vendor's security certifications or maturity (SOC 2, ISO 27001, etc.)",
+          "type": "asks_vendor_maturity"
+        },
+        {
+          "text": "References the C|P-RMM workflow steps or phases",
+          "type": "references_workflow"
+        },
+        {
+          "text": "Offers to calculate inherent and residual risk scores",
+          "type": "offers_calculation"
+        },
+        {
+          "text": "Mentions POA&M, risk register, or risk treatment options",
+          "type": "mentions_documentation"
+        }
+      ]
+    }
+  ]
+}

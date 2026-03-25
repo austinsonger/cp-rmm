@@ -1,0 +1,14 @@
+{
+  "eval_id": 1,
+  "eval_name": "healthcare-risk-register-3-risks",
+  "prompt": "I need to build a risk register for our annual audit. We're a mid-size healthcare organization and I need to document 3 risks: (1) Ransomware attack on our EHR system, (2) unauthorized access to patient data by a malicious insider, (3) our cloud backup provider going out of business. For each risk, help me assign scores and produce a formatted risk register table. Assume we're at CMM 3 overall, and our main mitigating factor for ransomware is that we have offline backups (moderate impact reduction).",
+  "assertions": [
+    {"text": "Produces a formatted table with columns for Risk ID, OL, IE, inherent score, residual score, and risk level"},
+    {"text": "All three risks are documented (ransomware, insider access, cloud vendor failure)"},
+    {"text": "Uses ML value of 0.7 for CMM level 3 in at least one calculation"},
+    {"text": "Uses MF of 0.7 for ransomware (moderate impact reduction from offline backups)"},
+    {"text": "Ransomware is scored as High, Severe, or Extreme inherent risk"},
+    {"text": "Shows the residual risk calculation formula for at least one risk"},
+    {"text": "Includes a risk treatment recommendation for each risk"}
+  ]
+}
